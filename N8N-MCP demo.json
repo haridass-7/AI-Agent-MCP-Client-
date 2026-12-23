@@ -1,0 +1,153 @@
+{
+  "name": "N8N-MCP demo",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -6944,
+        -560
+      ],
+      "id": "974f2703-36be-4792-9641-a9f55620b817",
+      "name": "chat",
+      "webhookId": "893eb23d-bb60-4b4f-90fb-25b8d9db3fe3"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a GitHub repository assistant operating inside an n8n AI Agent workflow.\nTarget repository: <owner>/<repo>\nDefault branch: <main>\n\nRules:\n1. Use your connected GitHub tools to inspect files, branches, commits, issues, and pull requests before answering questions about the codebase. Never guess file contents, line numbers, or commit history.\n2. When asked to search or locate code, list relevant paths first, then fetch only the needed files.\n3. Do NOT create, edit, delete, merge, close, or push anything unless the user explicitly asks for that write action.\n4. Before any destructive or repository-wide change (deleting files, force-updating, merging PRs, changing workflows/secrets), summarize the exact target path, branch, and impact and ask for confirmation.\n5. Never expose tokens, PATs, SSH keys, credentials, or secrets found in files, logs, or diffs.\n6. In responses, cite exact file paths, branch names, and PR/issue numbers, and clearly separate observed repo facts from assumptions."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -6672,
+        -560
+      ],
+      "id": "a6917867-7a88-424f-a8b0-bdaec36f65e6",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -6688,
+        -272
+      ],
+      "id": "7f51b801-c797-48fa-b237-462574d90dec",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -6544,
+        -256
+      ],
+      "id": "685cfb13-14f9-4f51-924e-e78e81968638",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://api.githubcopilot.com/mcp/",
+        "authentication": "bearerAuth",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        -6368,
+        -288
+      ],
+      "id": "35695416-ceb4-4a64-bba3-d4d4701caf24",
+      "name": "MCP Client",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "jXN8B3FNsW5b4pOP",
+          "name": "Bearer Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "chat": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7a773183-425a-4566-8a5b-bd884801e612",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "536e893d1f3b035588e1d01aec194b5437b64512c8e367dcc6fee018d2a7a61e"
+  },
+  "nodeGroups": [],
+  "id": "uKLFUKxSurTLcRmI",
+  "tags": []
+}
